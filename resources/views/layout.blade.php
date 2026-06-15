@@ -3,82 +3,55 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>Gestão de Tarefas</title>
-    <style>
-        :root{
-            --bg:#f5f7fb;
-            --card:#ffffff;
-            --muted:#6b7280;
-            --accent:#2563eb;
-            --success:#16a34a;
-            --danger:#dc2626;
-            --radius:8px;
-            --max-width:1100px;
-            --gap:16px;
-        }
-        *{box-sizing:border-box}
-        body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:var(--bg);color:#0f172a}
-        header{background:linear-gradient(90deg,#0ea5e9 0%,#2563eb 100%);color:white;padding:20px 0}
-        .container{max-width:var(--max-width);margin:24px auto;padding:0 16px}
-        header .container{display:flex;align-items:center;justify-content:space-between;gap:12px}
-        header h1{margin:0;font-size:20px}
-        nav a{color:rgba(255,255,255,0.95);text-decoration:none;margin-right:12px;font-weight:600}
-        nav a:hover{text-decoration:underline}
-        main{margin-top:18px}
-        .card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 18px rgba(15,23,42,0.06);padding:18px}
-        table{width:100%;border-collapse:collapse;background:transparent}
-        th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #eef2f7}
-        thead th{background:transparent;color:var(--muted);font-size:13px}
-        a{color:var(--accent)}
-        .actions form.inline{display:inline;margin-left:6px}
-        button, .btn{background:var(--accent);color:#fff;border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
-        button.secondary, .btn.secondary{background:#f3f4f6;color:#111;border:1px solid #e5e7eb}
-        button.danger{background:var(--danger)}
-        form.inline button{margin-left:8px}
-        form[method="get"] input[type="text"], select, textarea, input[type="text"], input[type="search"]{padding:8px;border-radius:6px;border:1px solid #e6eef6;margin-right:8px}
-        .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-        .muted{color:var(--muted);font-size:14px}
-        .flash{padding:10px;border-radius:6px;margin-bottom:12px}
-        .flash.success{background:#ecfdf5;color:var(--success);border:1px solid rgba(22,163,74,0.12)}
-        .flash.error{background:#fff5f5;color:var(--danger);border:1px solid rgba(220,38,38,0.08)}
-        @media (max-width:700px){
-            th,td{padding:10px}
-            header .container{flex-direction:column;align-items:flex-start}
-        }
-    </style>
 </head>
-<body>
-    <header>
-        <div class="container">
-            <div style="display:flex;align-items:center;gap:12px">
-                <h1>Gestão de Tarefas</h1>
+<body class="min-h-screen bg-base-200 text-base-content">
+    <div class="navbar bg-primary text-primary-content shadow-lg">
+        <div class="container mx-auto flex flex-wrap items-center justify-between px-4 py-4">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-center">
+                <div class="text-2xl font-bold">Gestão de Tarefas</div>
+                <div class="text-sm opacity-80">Organize tarefas e categorias com clareza</div>
             </div>
-            <nav>
-                <a href="{{ route('tarefas.index') }}">Tarefas</a>
-                <a href="{{ route('categorias.index') }}">Categorias</a>
-            </nav>
+            <div class="flex flex-wrap gap-2">
+                <a class="btn btn-ghost btn-sm text-white" href="{{ route('tarefas.index') }}">Tarefas</a>
+                <a class="btn btn-ghost btn-sm text-white" href="{{ route('categorias.index') }}">Categorias</a>
+            </div>
         </div>
-    </header>
+    </div>
 
-    <div class="container">
+    <div class="container mx-auto px-4 py-8">
         @if(session('success'))
-            <div class="flash success">{{ session('success') }}</div>
+            <div class="alert alert-success shadow-lg mb-4">
+                <div>
+                    <span>{{ session('success') }}</span>
+                </div>
+            </div>
         @endif
         @if(session('error'))
-            <div class="flash error">{{ session('error') }}</div>
+            <div class="alert alert-error shadow-lg mb-4">
+                <div>
+                    <span>{{ session('error') }}</span>
+                </div>
+            </div>
         @endif
         @if($errors->any())
-            <div class="flash error">
-                <ul style="margin:0;padding-left:18px">
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+            <div class="alert alert-error shadow-lg mb-4">
+                <div>
+                    <ul class="list-disc list-inside">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
             </div>
         @endif
 
-        <main class="card">
-            @yield('content')
+        <main class="card bg-base-100 shadow-xl">
+            <div class="card-body">
+                @yield('content')
+            </div>
         </main>
     </div>
 </body>
